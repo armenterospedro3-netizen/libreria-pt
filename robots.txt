@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://armenterospedro3-netizen.github.io/libreria-pt/sitemap.xml
