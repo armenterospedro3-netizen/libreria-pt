@@ -62,12 +62,30 @@ td.n{color:var(--org);font-weight:800;width:44px}
 footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 </style>
+<script>
+(function(){
+  var CUR="en", ALT="https://libros.ptaifactory.com/index.html", ALTLANG="es";
+  try{
+    var pref=localStorage.getItem("pt-lang");
+    if(!pref){var nav=(navigator.language||"").toLowerCase(); pref=(nav.indexOf("en")===0)?"en":"es";}
+    if(pref!==CUR && pref===ALTLANG){
+      var k="pt-ar:"+location.pathname;
+      if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); location.replace(ALT);}
+    }
+  }catch(e){}
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    var a=(t&&t.closest)?t.closest("[data-lang-set]"):null;
+    if(a){try{localStorage.setItem("pt-lang",a.getAttribute("data-lang-set"));}catch(e){}}
+  });
+})();
+</script>
 </head>
 <body>
 <header>
 <a href="./en.html"><img src="./logo.jpg" alt="P&T AI FACTORY OFICIAL"></a>
 <div class="brand">P&amp;T AI <span>FACTORY</span> OFICIAL</div>
-<nav class="lang"><a href="./index.html">Español</a> <a href="./en.html" class="on">English</a></nav>
+<nav class="lang"><a href="./index.html" data-lang-set="es">Español</a> <a href="./en.html" class="on" aria-current="true" data-lang-set="en">English</a></nav>
 </header>
 
 <div class="wrap">
@@ -95,8 +113,8 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
 <a class="btn" href="./business-template-pack.html">See the pack</a>
 </div></div>
 </div>
-<p class="note center" style="margin-top:26px">¿Prefieres español? <a href="./index.html">Ver el catálogo en español</a> — ambos productos también están en español.</p>
+<p class="note center" style="margin-top:26px">¿Prefieres español? <a href="./index.html" data-lang-set="es">Ver el catálogo en español</a> — ambos productos también están en español.</p>
 </div>
 <footer>© 2026 P&T AI FACTORY OFICIAL · Las Vegas, Nevada<br>
-Secure payment and automatic delivery by Hotmart · <a href="./en.html">Catalog in English</a> · <a href="./index.html">Catálogo en español</a></footer>
+Secure payment and automatic delivery by Hotmart · <a href="./en.html">Catalog in English</a> · <a href="./index.html" data-lang-set="es">Catálogo en español</a></footer>
 </body></html>
