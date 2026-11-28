@@ -7,6 +7,7 @@
 <meta name="description" content="La página que buscas no existe.">
 <meta name="keywords" content="">
 <meta name="robots" content="index, follow">
+<meta name="google" content="notranslate">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Página no encontrada | P&T AI FACTORY OFICIAL">
 <meta property="og:description" content="La página que buscas no existe.">
@@ -62,13 +63,31 @@ td.n{color:var(--org);font-weight:800;width:44px}
 footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 </style>
+<script>
+(function(){
+  var CUR="es", ALT="https://libros.ptaifactory.com/en.html", ALTLANG="en";
+  try{
+    var pref=localStorage.getItem("pt-lang");
+    if(!pref){var nav=(navigator.language||"").toLowerCase(); pref=(nav.indexOf("en")===0)?"en":"es";}
+    if(pref!==CUR && pref===ALTLANG){
+      var k="pt-ar:"+location.pathname;
+      if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); location.replace(ALT);}
+    }
+  }catch(e){}
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    var a=(t&&t.closest)?t.closest("[data-lang-set]"):null;
+    if(a){try{localStorage.setItem("pt-lang",a.getAttribute("data-lang-set"));}catch(e){}}
+  });
+})();
+</script>
 </head>
 <body>
 <header>
 <a href="./index.html"><img src="./logo.jpg" alt="P&T AI FACTORY OFICIAL"></a>
-<div class="brand">P&amp;T AI <span>FACTORY</span> OFICIAL</div>
-<nav class="lang"><a href="./index.html" class="on">Español</a> <a href="./en.html">English</a></nav>
+<div class="brand" translate="no">P&amp;T AI <span>FACTORY</span> OFICIAL</div>
+<nav class="lang"><a href="./index.html" class="on" aria-current="true" data-lang-set="es">Español</a> <a href="./en.html" data-lang-set="en">English</a></nav>
 </header>
-<div class="wrap center"><h1 class="title">Página no encontrada</h1><p class="lead">Vuelve al <a href="./index.html">catálogo</a> · Back to the <a href="./en.html">catalog</a>.</p></div><footer>© 2026 P&T AI FACTORY OFICIAL · Las Vegas, Nevada<br>
-Pago seguro y entrega automática por Hotmart · <a href="./index.html">Catálogo en español</a> · <a href="./en.html">Catalog in English</a></footer>
+<div class="wrap center"><h1 class="title">Página no encontrada</h1><p class="lead">Vuelve al <a href="./index.html">catálogo</a> · Back to the <a href="./en.html">catalog</a>.</p></div><footer>© 2026 <span translate="no">P&T AI FACTORY OFICIAL</span> · Las Vegas, Nevada<br>
+Pago seguro y entrega automática por Hotmart · <a href="./index.html">Catálogo en español</a> · <a href="./en.html" data-lang-set="en">Catalog in English</a></footer>
 </body></html>
